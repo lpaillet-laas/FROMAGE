@@ -55,8 +55,8 @@ class DD_CASSI(HSSystem):
                 self.device = device
             if save_dir is not None:
                 self.save_dir = save_dir
-
-            self.mask = mask
+            if self.mask is None:
+                self.mask = mask
         else:
             self.systems_surfaces = list_systems_surfaces
             self.systems_materials = list_systems_materials
@@ -157,9 +157,9 @@ class DD_CASSI(HSSystem):
         
         self.mask = None
         try: 
-            self.mask = torch.load(system_dict['mask_path'])
+            self.mask = torch.load(system_dict['mask_path']) if '.pt' in system_dict['mask_path'] else torch.from_numpy(np.load(system_dict['mask_path']))
         except:
-            self.mask = torch.from_numpy(np.load(system_dict['mask_path']))
+            pass
         self.mask_d = system_dict['mask_d']
         self.mask_pixelsize = system_dict['mask_pixelsize']
         self.mask_theta = system_dict['mask_theta']
